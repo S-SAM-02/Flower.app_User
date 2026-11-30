@@ -96,3 +96,55 @@ body{background:#fffdfb}.top{height:82px;background:#fffafd;border-bottom:1px so
 .hoovik-logo{width:34px;height:34px;display:inline-block;vertical-align:middle;margin-right:7px;object-fit:contain}
 .wordmark:before{display:none}
 @media(max-width:700px){.wordmark{font-size:27px}.wordmark small{font-size:7px}.hoovik-logo{width:28px;height:28px}}
+
+
+/* Hoovik reference redesign — mobile-first storefront */
+:root{--ink:#67152f;--muted:#7d6b6c;--paper:#fffaf7;--ivory:#fff0e8;--sage:#f9dfe8;--soft:#f8e5e8;--olive:#b00050;--terracotta:#d10a62;--line:#f0cbd8;--forest:#173e2e}
+body{background:#fff9f6;color:#351a24}
+.top{height:auto;min-height:72px;padding:12px clamp(14px,3vw,40px);background:#fff9f6;border-bottom:1px solid #f4dce4}
+.wordmark{display:flex;align-items:center;gap:7px;font:italic 700 30px Georgia,serif;color:#9b0048;letter-spacing:-1px}
+.wordmark small{display:block;position:absolute;margin:43px 0 0 43px;font:700 7px 'DM Sans',sans-serif;letter-spacing:1px;color:#1b5b31}
+.hoovik-logo{width:38px;height:38px;object-fit:contain;flex:none}
+.sign-in,.bag-button{background:#fbe5ed;color:#990044;border:1px solid #f0c8d7;border-radius:24px}
+.primary{background:#c50058;color:#fff;border-radius:24px;padding:12px 18px}
+.secondary{background:#fff7f4;color:#9a0045;border:1px solid #e9bdce;border-radius:24px;padding:12px 18px}
+.page-shell{max-width:1280px;padding:0 clamp(12px,2vw,28px)}
+.delivery-location{display:flex;align-items:center;gap:9px;margin:12px 0 9px;padding:11px 14px;background:#fde9ef;border-radius:22px;color:#7c2547;font-size:12px}
+.delivery-location b{color:#35202a;font-size:12px}.delivery-location button{margin-left:auto;border:0;background:transparent;color:#a00049;font-size:18px}
+.searchbar{display:flex;align-items:center;gap:10px;margin:0 0 13px;padding:0 15px;height:48px;border:1px solid #ead5d9;border-radius:26px;background:#fff;box-shadow:0 2px 8px #9b00480a;color:#a00049}
+.searchbar input{width:100%;border:0;outline:0;background:transparent;color:#351a24;font-size:14px}.searchbar input::placeholder{color:#9c8d8f}
+.hero{grid-template-columns:1fr;gap:0;margin-top:0;min-height:0;border-radius:20px;overflow:hidden;box-shadow:0 10px 24px #8b16401a}
+.hero-copy{padding:24px 22px;background:#fff0e7;box-shadow:none}
+.eyebrow{color:#a00049;letter-spacing:1.4px}
+.hero h1{font:700 clamp(32px,7vw,52px)/1.04 Georgia,serif;letter-spacing:-1px;color:#6c1733;margin:13px 0}
+.hero-copy p{font-size:14px;color:#6d5d60;margin-bottom:17px}
+.hero-art{min-height:190px;padding:20px;background-image:linear-gradient(90deg,#163d22a8,#173e2e18),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1400&q=90');background-position:center;background-size:cover;box-shadow:none}
+.hero-art:before{background:linear-gradient(90deg,#163d2266,#163d2200)}
+.hero-art div{font:italic 700 clamp(26px,5vw,40px)/1.12 Georgia,serif;text-shadow:0 2px 12px #0007}
+.hero-actions{gap:9px}
+.category-ribbon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0 12px}
+.category-ribbon button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:112px;padding:12px 5px;border:1px solid #f2dce2;border-radius:18px;background:#fff3eb;color:#9d1649;font-size:26px;box-shadow:0 4px 10px #7a12300c}
+.category-ribbon button span{font-size:12px;line-height:1.15;font-weight:700;text-align:center}
+.trust-strip{display:flex;justify-content:space-around;gap:12px;padding:14px 4px;margin:0 0 8px;border-bottom:1px solid #f3dfe5;color:#5c6a42;font-size:11px}
+.season-section{padding:14px 2px 24px}
+.section-heading h2,.moments-section h2{font:700 clamp(24px,5vw,34px)/1.1 Georgia,serif;color:#6d1734}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-card{border:1px solid #f2dce3;border-radius:16px;overflow:hidden;padding:0 0 12px;box-shadow:0 5px 14px #6c17330c}
+.product-photo{height:160px;background:#fbe8ed}.product-photo img{object-fit:cover}
+.product-meta{padding:11px 11px 0}.product-meta strong{font:700 16px Georgia,serif;color:#761b39}
+.product-meta>span{color:#857579;font-size:11px}.price-row{margin-top:10px}.price-row b{color:#421b2b;font-size:14px}.price-row button{background:#c50058;color:#fff;border-radius:20px;padding:8px 13px}
+.moments-section{background:#fff0f5;border:1px solid #f3dce4;border-radius:20px;padding:22px 15px;margin:10px 0 14px}
+.occasion-grid{grid-template-columns:1fr;gap:10px}.occasion{min-height:88px;border-radius:14px;box-shadow:0 6px 16px #7a12301a}.birthday{background:#bd0052}.because{background:#b86a42}.celebrate{background:#17462e}
+.custom-section,.bulk-section{border-radius:18px;overflow:hidden;background:#fce7ee}
+.custom-intro,.customizer{background:#fff8f6;border-radius:14px}.customizer{box-shadow:0 6px 20px #7a12300b}
+.delivery-promise{background:#fff1f5;border-radius:16px;margin:14px 0}
+.bulk-section{background:#fff0e8}
+.footer{border-top:1px solid #f0cbd8}
+.mobile-bottom{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;justify-content:space-around;gap:0;padding:8px 2px calc(8px + env(safe-area-inset-bottom));background:#fffaf7;border-top:1px solid #f1d6e0;box-shadow:0 -5px 18px #6d17330d}
+.mobile-bottom button{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;border:0;border-radius:14px;background:transparent;color:#4e3c43;font-size:20px;padding:5px 0}
+.mobile-bottom button.active{background:#fbe0ea;color:#b00050}
+.mobile-bottom small{font-size:10px;font-weight:600}
+main.page-shell{padding-bottom:90px}
+.modal{z-index:100}.sheet{border-radius:24px 24px 0 0}
+@media(min-width:760px){.hero{grid-template-columns:1fr 1fr;min-height:340px}.hero-copy{padding:clamp(28px,4vw,56px)}.hero-art{min-height:340px}.category-ribbon{grid-template-columns:repeat(8,minmax(0,1fr))}.occasion-grid{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.product-photo{height:220px}.trust-strip{font-size:13px}.delivery-location{max-width:600px}.searchbar{max-width:600px}}
+@media(max-width:430px){.top{min-height:62px;padding:10px 12px}.wordmark{font-size:27px}.wordmark small{margin:39px 0 0 40px;font-size:6px}.hoovik-logo{width:34px;height:34px}.header-actions button{padding:8px 11px}.hero-art{min-height:150px}.category-ribbon{gap:7px}.category-ribbon button{min-height:100px;border-radius:15px}.category-ribbon button span{font-size:10px}.product-photo{height:132px}.trust-strip{font-size:9px;gap:6px}.page-shell{padding-left:12px;padding-right:12px}}
