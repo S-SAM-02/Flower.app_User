@@ -26,7 +26,25 @@ const products=[
 {name:'Festival Pooja Combo',type:'Pooja Combos',description:'Special flowers, long garland, leaves and full pooja set',price:349,prices:{'1 combo':349},photo:'photo-1490750967868-88aa4486c946'},
 {name:'Betel Leaves (10 leaves)',type:'Pooja Leaves',description:'Fresh betel leaves',price:49,prices:{'10 leaves':49},photo:'photo-1508610048659-a06b669e3321'},
 {name:'Mango Leaves (1 bunch)',type:'Pooja Leaves',description:'Fresh mango leaves',price:39,prices:{'1 bunch':39},photo:'photo-1508610048659-a06b669e3321'},
-{name:'Banana Leaf (1 pc)',type:'Pooja Leaves',description:'Fresh banana leaf',price:29,prices:{'1 pc':29},photo:'photo-1508610048659-a06b669e3321'}
+{name:'Banana Leaf (1 pc)',type:'Pooja Leaves',description:'Fresh banana leaf',price:29,prices:{'1 pc':29},photo:'photo-1508610048659-a06b669e3321'},
+{name:'Garike Grass',type:'Pooja Leaves',description:'Fresh sacred grass for pooja',price:29,prices:{'1 bunch':29},photo:'photo-1508610048659-a06b669e3321'},
+{name:'Neem Leaves (10 leaves)',type:'Pooja Leaves',description:'Fresh neem leaves',price:39,prices:{'10 leaves':39},photo:'photo-1508610048659-a06b669e3321'},
+{name:'Arka Leaves (10 leaves)',type:'Pooja Leaves',description:'Fresh arka leaves for pooja',price:39,prices:{'10 leaves':39},photo:'photo-1508610048659-a06b669e3321'},
+{name:'Naivedya Pack',type:'Naivedya',description:'Fresh fruit and coconut offering',price:99,prices:{'1 pack':99},photo:'photo-1508610048659-a06b669e3321'},
+{name:'Coconut & Banana Naivedya',type:'Naivedya',description:'Coconut and banana offering pack',price:79,prices:{'1 pack':79},photo:'photo-1508610048659-a06b669e3321'},
+{name:'Hair Flowers (Gajra - 1 string)',type:'Garlands',description:'Fresh jasmine hair flowers',price:69,prices:{'1 string':69},photo:'photo-1494972308805-463bc619d34e'},
+{name:'Door Torana',type:'Garlands',description:'Fresh flower door torana',price:249,prices:{'1 pc':249},photo:'photo-1490750967868-88aa4486c946'},
+{name:'Premium Garland (2 ft)',type:'Garlands',description:'Fresh premium garland',price:399,prices:{'2 ft':399},photo:'photo-1490750967868-88aa4486c946'},
+{name:'Dayamana',type:'Loose Flowers',description:'Fresh seasonal flowers',price:49,prices:{'50 g':49},photo:'photo-1490750967868-88aa4486c946'},
+{name:'Nandivardhana',type:'Loose Flowers',description:'Fresh white flowers',price:59,prices:{'50 g':59},photo:'photo-1494972308805-463bc619d34e'},
+{name:'Kadamba',type:'Loose Flowers',description:'Fresh kadamba flowers',price:69,prices:{'50 g':69},photo:'photo-1508610048659-a06b669e3321'},
+{name:'Rangan (Ixora)',type:'Loose Flowers',description:'Fresh ixora flowers',price:59,prices:{'50 g':59},photo:'photo-1520763185298-1b434c919102'},
+{name:'Cotton (Button Rose)',type:'Loose Flowers',description:'Fresh button roses',price:89,prices:{'100 g':89},photo:'photo-1490750967868-88aa4486c946'},
+{name:'Aster',type:'Loose Flowers',description:'Fresh aster flowers',price:79,prices:{'100 g':79},photo:'photo-1520763185298-1b434c919102'},
+{name:'Lily',type:'Special Flowers',description:'Fresh lily flowers',price:119,prices:{'1 pc':119},photo:'photo-1494972308805-463bc619d34e'},
+{name:'Orchid',type:'Special Flowers',description:'Fresh orchid flowers',price:169,prices:{'5 pcs':169},photo:'photo-1520763185298-1b434c919102'},
+{name:'Gerbera',type:'Special Flowers',description:'Fresh gerbera flowers',price:79,prices:{'1 pc':79},photo:'photo-1490750967868-88aa4486c946'},
+{name:'Sunflower',type:'Special Flowers',description:'Fresh sunflower',price:89,prices:{'1 pc':89},photo:'photo-1508610048659-a06b669e3321'}
 ];
 let cart=JSON.parse(localStorage.getItem('flowercall_cart')||'[]'),flower='Roses',weight='500 g';
 const image=p=>'https://images.unsplash.com/'+p+'?auto=format&fit=crop&w=1000&q=85';
