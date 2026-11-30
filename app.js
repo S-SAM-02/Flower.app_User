@@ -14,14 +14,15 @@ const products=[
 ];
 let cart=JSON.parse(localStorage.getItem('flowercall_cart')||'[]'),flower='Roses',weight='500 g';
 const image=p=>'https://images.unsplash.com/'+p+'?auto=format&fit=crop&w=1000&q=85';
-function priceFor(p,w){return Number((p.prices||{})[w]??p.price)}\nfunction saveCart(){localStorage.setItem('flowercall_cart',JSON.stringify(cart))}
+function priceFor(p,w){return Number((p.prices||{})[w]??p.price)}
+function saveCart(){localStorage.setItem('flowercall_cart',JSON.stringify(cart))}
 function count(){return cart.reduce((n,x)=>n+x.q,0)}
 function total(){return cart.reduce((n,x)=>n+x.price*x.q,0)}
 function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
 function render(){document.title='Hoovik — Fresh Flowers. Every Morning.';
 $('#app').innerHTML=`
 <header class="top">
- <a class="wordmark" href="#" onclick="event.preventDefault();scrollTo(0,0)">Hoovik<small>FRESH FLOWERS. EVERY MORNING.</small></a>
+ <a class="wordmark" href="#" onclick="event.preventDefault();scrollTo(0,0)"><img class="hoovik-logo" src="hoovik-mark.svg" alt="">Hoovik<small>FRESH FLOWERS. EVERY MORNING.</small></a>
  <nav class="main-nav"><a onclick="scrollToId('flowers')">Flowers</a><a onclick="scrollToId('moments')">Occasions</a><a onclick="scrollToId('custom')">Custom bouquet</a><a onclick="scrollToId('bulk')">Bulk orders</a></nav>
  <div class="header-actions"><button class="sign-in" onclick="profile()">Sign in</button><button class="bag-button" onclick="showCart()">Bag <span id="bagCount">${count()}</span></button></div>
 </header>
@@ -36,12 +37,12 @@ $('#app').innerHTML=`
  <section class="custom-section" id="custom"><div class="custom-intro"><h2>Your flowers,<br>your way.</h2><p>Choose flower type, colour palette and quantity.</p><button class="primary" onclick="openCustom()">Create a custom bouquet ↗</button></div><div class="customizer"><h3>Build your bouquet</h3><label>Flower type</label><div class="choice-row" id="flowerChoices">${['Roses','Lilies','Tulips','Mixed'].map(x=>`<button class="${x===flower?'selected':''}" onclick="setCustom('${x}')">${x}</button>`).join('')}</div><label>Quantity</label><div class="choice-row" id="weightChoices">${['100 g','500 g','1 kg','2 kg'].map(x=>`<button class="${x===weight?'selected':''}" onclick="setWeight('${x}')">${x}</button>`).join('')}</div><div class="custom-estimate">A hand-tied bouquet, made around your choices.</div><button class="primary" onclick="openCustom()">Continue to delivery ↗</button></div></section>
  <section class="delivery-promise"><h2>Tomorrow, at their doorstep.</h2><button class="secondary" onclick="deliveryInfo()">Choose delivery time ↗</button></section>
  <section id="bulk" class="bulk-section"><div><span class="eyebrow">FLOWERS FOR YOUR BIG MOMENTS</span><h2>Beautiful things,<br>in full bloom.</h2><p>Planning an event or a larger order? Tell us what you have in mind.</p><button class="primary" onclick="bulkEnquiry()">Enquire about bulk orders</button></div><img src="${image('photo-1525310072745-f49212b5ac6d')}" alt="A generous floral arrangement" loading="lazy"></section>
- <footer class="footer"><a class="wordmark" href="#">petal.</a><span>Flowers for all the ways we care.</span><span>Help · Delivery · Contact · Instagram</span></footer>
+ <footer class="footer"><a class="wordmark" href="#"><img class="hoovik-logo" src="hoovik-mark.svg" alt="">Hoovik</a><span>Flowers for all the ways we care.</span><span>Help · Delivery · Contact · Instagram</span></footer>
 </main>
 <nav class="mobile-bottom"><button onclick="scrollTo(0,0)">⌂<small>Home</small></button><button onclick="showCart()">♡<small>Bag <span id="mobileBagCount">${count()}</span></small></button><button onclick="profile()">♙<small>Account</small></button></nav>`;
 drawProducts();
 }
-function drawProducts(){const target=$('#products');if(!target)return;target.innerHTML=products.map((p,i)=>`<article class="product-card"><div class="product-photo"><img src="${image(p.photo)}" alt="${p.name}" loading="lazy"><span class="photo-index">0${i+1}</span></div><div class="product-meta"><strong>${p.name}</strong><span>${p.description}</span><div class="price-row"><b>${money(p.price)}</b><button onclick="chooseProduct('${p.name}')">Add +</button></div></div></article>`).join('')}
+function drawProducts(){const target=$('#products');if(!target)return;target.innerHTML=products.map((p,i)=>`<article class="product-card"><div class="product-photo"><img src="${image(p.photo)}" alt="${p.name}" loading="lazy"><span class="photo-index">0${i+1}</span></div><div class="product-meta"><strong>${p.name}</strong><span>${p.description}</span><div class="price-row"><b>From ${money(Math.min(...Object.values(p.prices||{base:p.price})))}</b><button onclick="chooseProduct('${p.name}')">Add +</button></div></div></article>`).join('')}
 function showAllFlowers(){openSheet('<h2>The flower collection</h2><p>Seasonal stems, thoughtfully arranged for every occasion.</p>'+products.map(p=>`<p><b>${p.name}</b> — ${money(p.price)}</p>`).join(''))}
 function occasion(name){const p=products.find(x=>name==='Birthday'?x.name==='Sunlit tulips':name==='Just because'?x.name==='Wildflower meadow':x.name==='Grand gesture')||products[0];chooseProduct(p.name)}
 function chooseProduct(name){const p=products.find(x=>x.name===name);openSheet(`<h2>${p.name}</h2><p class="muted">Seasonal stems · hand-tied with care.</p><div class="field"><label>Quantity</label><select id="weight">${Object.keys(p.prices||{'100 g':p.price}).map(x=>`<option ${x===weight?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Colour palette (optional)</label><input id="combo" placeholder="e.g. blush, ivory and soft peach"></div><div class="field"><label>Personal note</label><textarea id="card" placeholder="Add a thoughtful message"></textarea></div><button class="primary full" onclick="addCart('${name}')">Add to bag · ${money(p.price)}</button>`)}
